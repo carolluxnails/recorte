@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>recortes</title>
+<style>body{margin:0;background:#111;color:#eee;font-family:sans-serif;padding:8px}.b{margin-bottom:14px}.b h3{margin:0 0 4px;font-size:13px;color:#ff0}.b img{display:block;max-width:100%;border:1px solid #444}.b a{display:inline-block;margin-top:4px;padding:6px 12px;background:#2a7;color:#fff;text-decoration:none;border-radius:6px;font-size:13px}</style></head><body>
+<div id="out">carregando...</div>
+<script>
+var JOBS=[{s:'img/hero.jpg',o:'hero.jpg',x:0,y:280,w:725,h:915},{s:'img/nail-art-branca.jpg',o:'nail-art-branca.jpg',x:0,y:320,w:725,h:890},{s:'img/pedicure-gel.jpg',o:'pedicure-gel.jpg',x:0,y:368,w:650,h:744},{s:'img/carol.jpg',o:'carol.jpg',x:32,y:196,w:164,h:164}];
+var out=document.getElementById('out');out.innerHTML='';var n=0;
+JOBS.forEach(function(j){var im=new Image();
+im.onerror=function(){var p=document.createElement('p');p.textContent='ERRO ao carregar '+j.s;out.appendChild(p);};
+im.onload=function(){try{var c=document.createElement('canvas');c.width=j.w;c.height=j.h;var g=c.getContext('2d');g.drawImage(im,j.x,j.y,j.w,j.h,0,0,j.w,j.h);var u=c.toDataURL('image/jpeg',0.9);var d=document.createElement('div');d.className='b';var h=document.createElement('h3');h.textContent=j.o+' '+j.w+'x'+j.h;d.appendChild(h);var i2=document.createElement('img');i2.src=u;d.appendChild(i2);var a=document.createElement('a');a.href=u;a.download=j.o;a.textContent='baixar '+j.o;d.appendChild(a);out.appendChild(d);n++;if(n===JOBS.length)document.title='recortes prontos';}catch(e){var p=document.createElement('p');p.textContent='ERRO canvas '+j.s+': '+e.message;out.appendChild(p);}};
+im.src=j.s;});
+</script></body></html>
